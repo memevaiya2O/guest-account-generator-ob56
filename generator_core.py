@@ -129,7 +129,7 @@ _VERCFG_SIGN_CACHE: Dict[str, str] = {"IND": "1.763c4ba554933976", "BD": "1.ca02
 DEFAULT_VERCFG_SIGN = "1.ca0297f5195a4bdf"
 _REG_LOCK = threading.Lock()
 _LAST_REG_AT = 0.0
-_REG_MIN_GAP = 1.6
+_REG_MIN_GAP = 0.2
 _REG_COOLDOWN_UNTIL = 0.0
 
 
@@ -446,7 +446,7 @@ class GarenaClient:
         for att in range(retries):
             with _REG_LOCK:
                 now = time.time()
-                wait_until = max(_LAST_REG_AT + _REG_MIN_GAP + random.uniform(0.1, 0.5), _REG_COOLDOWN_UNTIL)
+                wait_until = max(_LAST_REG_AT + _REG_MIN_GAP + random.uniform(0.05, 0.15), _REG_COOLDOWN_UNTIL)
                 if wait_until > now:
                     gap = wait_until - now
                     if gap > 2.0 and status_cb:
@@ -464,7 +464,7 @@ class GarenaClient:
                 "Authorization": f"Signature {sig}",
             }
             try:
-                resp = self.session.post(url, headers=headers, data=data_str, verify=False, timeout=10)
+                resp = self.session.post(url, headers=headers, data=data_str, verify=False, timeout=4.0)
                 if resp.status_code == 200:
                     rj = resp.json()
                     uid = rj.get("data", {}).get("uid") or rj.get("uid")
@@ -512,7 +512,7 @@ class GarenaClient:
                 "User-Agent": random.choice(USER_AGENTS),
             }
             try:
-                resp = self.session.post(url, headers=headers, json=body, verify=False, timeout=10)
+                resp = self.session.post(url, headers=headers, json=body, verify=False, timeout=4.0)
                 if resp.status_code == 200:
                     rj = resp.json()
                     data = rj.get("data", {})
@@ -569,7 +569,7 @@ class GarenaClient:
             }
             for _ in range(2):
                 try:
-                    resp = self.session.post(url, headers=hdrs, data=payload, verify=False, timeout=10)
+                    resp = self.session.post(url, headers=hdrs, data=payload, verify=False, timeout=4.0)
                     if resp.status_code == 200:
                         return cand
                     body_low = resp.text.lower()
@@ -599,7 +599,7 @@ class GarenaClient:
         }
         for _ in range(retries):
             try:
-                resp = self.session.post(url, headers=hdrs, data=payload, verify=False, timeout=8)
+                resp = self.session.post(url, headers=hdrs, data=payload, verify=False, timeout=4.0)
                 if resp.status_code != 200 or len(resp.content) < 40:
                     self.last_error = f"MajorLogin HTTP {resp.status_code}: {resp.text[:100]}"
                     continue
@@ -696,7 +696,7 @@ class GarenaClient:
             "X-EP-Counter": "1",
         }
         try:
-            resp = self.session.post(url, headers=hdrs, data=payload, verify=False, timeout=10)
+            resp = self.session.post(url, headers=hdrs, data=payload, verify=False, timeout=4.0)
             if resp.status_code != 200 or len(resp.content) < 20:
                 return None
             for off in [0, 64, 48, 32, 16, 8, 4]:
@@ -1016,7 +1016,7 @@ class AccountGenerator:
                 return retry_acc
             return None
 
-        max_workers = min(max(1, count), 4)
+        max_workers = min(max(1, count), 10)
         with ThreadPoolExecutor(max_workers=max_workers) as pool:
             futures = [pool.submit(_worker, idx) for idx in range(1, count + 1)]
             for fut in as_completed(futures):
