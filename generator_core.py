@@ -1,3 +1,38 @@
+
+MINI_CLAIM_AVATAR = bytes.fromhex("27D278C557914A29991290FC2DC8F6D2")
+MINI_CHOOSE_PIC = bytes.fromhex("9BB7A317CD235254FED71EC2EBA1E718")
+SKILL_HOMER = 5506
+
+def apply_full_onboarding(jwt_token: str, srv_url: str) -> bool:
+    if not jwt_token:
+        return False
+    base_url = srv_url.rstrip("/")
+    hdrs = {
+        "Authorization": f"Bearer {jwt_token}",
+        "X-GA": "v1 1",
+        "Content-Type": "application/x-www-form-urlencoded",
+        "ReleaseVersion": Config.RELEASE_VER,
+        "User-Agent": f"UnityPlayer/{Config.UNITY_VERSION} (UnityWebRequest/1.0)",
+        "X-Unity-Version": Config.UNITY_VERSION,
+        "Host": base_url.replace("https://", "").replace("http://", "").split("/")[0],
+    }
+    p1 = AES.new(Config.AES_KEY, AES.MODE_CBC, Config.AES_IV).encrypt(pad(create_proto({1: 1}), AES.block_size))
+    p2 = AES.new(Config.AES_KEY, AES.MODE_CBC, Config.AES_IV).encrypt(pad(create_proto({
+        1: {1: 102000037},
+        2: {1: 102000037, 2: 50462976, 3: 414929892933512066, 4: 0},
+        6: {1: {1: 1, 2: 102000037, 3: {1: 3, 2: SKILL_HOMER}, 6: "PRESET 1", 7: 1}},
+        11: 1,
+    }), AES.block_size))
+
+    try:
+        requests.post(f"{base_url}/GiveAccountNewbieRoles", headers=hdrs, data=p1, verify=False, timeout=3)
+        requests.post(f"{base_url}/ClaimAvatarProficiencyAward", headers=hdrs, data=MINI_CLAIM_AVATAR, verify=False, timeout=3)
+        requests.post(f"{base_url}/SelectPresetLoadout", headers=hdrs, data=p2, verify=False, timeout=3)
+        requests.post(f"{base_url}/ChooseHeadPic", headers=hdrs, data=MINI_CHOOSE_PIC, verify=False, timeout=3)
+        return True
+    except Exception:
+        return False
+
 """
 r4advai BR RANK GLORY — Non-Active & Fast Guest Account Generator
 Integrated from Guest Generator reference for r4advai Web System.
@@ -919,6 +954,7 @@ class AccountGenerator:
 
                     try:
                         api.choose_newbie_choice(access_token, jwt_token, login_url, release_v)
+                    apply_full_onboarding(jwt_token, server_url_raw)
                     except Exception:
                         pass
 
