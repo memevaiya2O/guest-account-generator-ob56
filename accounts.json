@@ -3709,7 +3709,8 @@
     "region": "BD",
     "status": "UNBANNED_CLEAN",
     "date_created": "2026-12-18 12:02:50",
-    "lock_region": "BD"
+    "lock_region": "BD",
+    "server_url": "https://clientbp.ppmainecoonghj.com"
   },
   {
     "uid": "8584456546",
@@ -3721,7 +3722,8 @@
     "region": "BD",
     "status": "UNBANNED_CLEAN",
     "date_created": "2026-12-18 12:02:52",
-    "lock_region": "BD"
+    "lock_region": "BD",
+    "server_url": "https://clientbp.ppmainecoonghj.com"
   },
   {
     "uid": "8584456783",
@@ -3733,7 +3735,8 @@
     "region": "BD",
     "status": "UNBANNED_CLEAN",
     "date_created": "2026-12-18 12:02:58",
-    "lock_region": "BD"
+    "lock_region": "BD",
+    "server_url": "https://clientbp.ppmainecoonghj.com"
   },
   {
     "uid": "8584463813",
@@ -3745,7 +3748,8 @@
     "region": "TW",
     "status": "UNBANNED_CLEAN",
     "date_created": "2026-12-18 12:04:33",
-    "lock_region": "TW"
+    "lock_region": "TW",
+    "server_url": "https://clientbp.ppmainecoonghj.com"
   },
   {
     "uid": "8584463962",
@@ -3757,7 +3761,8 @@
     "region": "BD",
     "status": "UNBANNED_CLEAN",
     "date_created": "2026-12-18 12:04:36",
-    "lock_region": "BD"
+    "lock_region": "BD",
+    "server_url": "https://clientbp.ppmainecoonghj.com"
   },
   {
     "uid": "8584464119",
@@ -3769,7 +3774,8 @@
     "region": "BD",
     "status": "UNBANNED_CLEAN",
     "date_created": "2026-12-18 12:04:39",
-    "lock_region": "BD"
+    "lock_region": "BD",
+    "server_url": "https://clientbp.ppmainecoonghj.com"
   },
   {
     "uid": "8584464234",
@@ -3781,7 +3787,8 @@
     "region": "ID",
     "status": "UNBANNED_CLEAN",
     "date_created": "2026-12-18 12:04:42",
-    "lock_region": "ID"
+    "lock_region": "ID",
+    "server_url": "https://clientbp.ppmainecoonghj.com"
   },
   {
     "uid": "8584464371",
@@ -3793,7 +3800,8 @@
     "region": "SG",
     "status": "UNBANNED_CLEAN",
     "date_created": "2026-12-18 12:04:45",
-    "lock_region": "SG"
+    "lock_region": "SG",
+    "server_url": "https://clientbp.ppmainecoonghj.com"
   },
   {
     "uid": "8583794335",
