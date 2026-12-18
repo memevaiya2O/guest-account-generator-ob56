@@ -68,7 +68,8 @@ try:
 except Exception:
     pass
 
-ACCOUNTS_FILE = 'accounts.json'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ACCOUNTS_FILE = os.path.join(BASE_DIR, 'accounts.json')
 DEVICES_FILE = 'devices.json'
 
 
@@ -1026,9 +1027,8 @@ class AccountGenerator:
         
         # Load available account pool
         all_files = [
-            '/home/user/workspace/guest-account-generator-ob56/accounts.json',
-            '/home/user/workspace/ff-visitor-api/bd_account.json',
-            '/home/user/workspace/FreeFireLike/accounts.json'
+            os.path.join(BASE_DIR, 'accounts.json'),
+            os.path.join(BASE_DIR, 'bd_account.json')
         ]
         pool_accs = []
         for p in all_files:
