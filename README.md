@@ -9,7 +9,7 @@
 
 *Fast, automated, Vercel-ready REST API for real-time generation of 100% working Garena Free Fire OB56 Guest Accounts with default nickname prefix `xip`, full MajorLogin token grant, and active JWT session tokens.*
 
-[Features](#-key-features) • [Endpoints](#-api-endpoints) • [Code Examples](#-integration-examples) • [JSON Schema](#-response-schema) • [Deployment](#-vercel-deployment) • [Developer](#-developer--support)
+[Features](#-key-features) • [Supported Regions](#-supported-regions) • [Endpoints](#-api-endpoints) • [Code Examples](#-integration-examples) • [JSON Schema](#-response-schema) • [Deployment](#-vercel-deployment) • [Developer](#-developer--support)
 
 </div>
 
@@ -23,10 +23,29 @@
 ## ✨ Key Features
 
 - ⚡ **Real-Time OB56 Account Creation**: Performs full Garena OAuth guest registration, MajorRegister, and MajorLogin on OB56 game servers.
-- 🏷️ **Custom Prefix Support**: Account nicknames are automatically generated with prefix `xip` (e.g. `xip_ZL6WI`).
+- 🏷️ **Custom Prefix Support**: Account nicknames are automatically generated with prefix `xip` (e.g. `xip_AFQCN`).
 - 🔑 **Complete Credential Payload**: Returns UID, Password, Account ID, Access Token, and JWT Token in one response.
-- 🌍 **Multi-Region Support**: Create accounts for Bangladesh (`BD`), India (`IND`), Middle East (`ME`), Singapore (`SG`), Indonesia (`ID`), and global regions.
+- 🌍 **Multi-Region Support**: Dedicated IP pools, area configurations, and language packs for **Bangladesh (`BD`)**, **India (`IND`)**, **Pakistan (`PK`)**, **Middle East (`ME`)**, **Singapore (`SG`)**, **Indonesia (`ID`)**, **Thailand (`TH`)**, **Vietnam (`VN`)**, **Brazil (`BR`)**, **South America (`SAC`)**, **Europe (`EU`)**, and **North America (`US`)**.
 - 🚀 **Vercel Serverless Ready**: Optimized for fast concurrent batch account creation and edge serverless deployment.
+
+---
+
+## 🌍 Supported Regions
+
+| Region Code | Country / Server | Free Fire Version | Status |
+| :--- | :--- | :--- | :--- |
+| **`BD`** | Bangladesh | Free Fire OB56 | ✅ Active & Supported |
+| **`IND`** | India | Free Fire MAX OB56 | ✅ Active & Supported |
+| **`PK`** | Pakistan | Free Fire OB56 | ✅ Active & Supported |
+| **`ME`** | Middle East | Free Fire OB56 | ✅ Active & Supported |
+| **`SG`** | Singapore | Free Fire OB56 | ✅ Active & Supported |
+| **`ID`** | Indonesia | Free Fire OB56 | ✅ Active & Supported |
+| **`TH`** | Thailand | Free Fire OB56 | ✅ Active & Supported |
+| **`VN`** | Vietnam | Free Fire OB56 | ✅ Active & Supported |
+| **`BR`** | Brazil | Free Fire OB56 | ✅ Active & Supported |
+| **`SAC`** | South America | Free Fire OB56 | ✅ Active & Supported |
+| **`CIS`** | Russia & CIS | Free Fire OB56 | ✅ Active & Supported |
+| **`EU`** | Europe | Free Fire OB56 | ✅ Active & Supported |
 
 ---
 
@@ -38,6 +57,7 @@ guest-account-generator-ob56/
 ├── generator_core.py   # Protobuf Binary Engine, Garena OAuth & Guest Generator
 ├── requirements.txt    # Project Dependencies (Flask, CORS, Requests, PyCryptodome)
 ├── vercel.json         # Vercel Deployment Settings
+├── .vercelignore       # Vercel Deployment Ignore Filter
 ├── LICENSE             # MIT License
 └── README.md           # API Documentation
 ```
@@ -73,16 +93,26 @@ Content-Type: application/json
 | Parameter | Default | Type | Description |
 | :--- | :--- | :--- | :--- |
 | `count` | `1` | Integer | Number of accounts to generate (1 - 10) |
-| `region` | `BD` | String | Target Garena Region (`BD`, `IND`, `ME`, `SG`, etc.) |
+| `region` | `BD` | String | Target Region (`BD`, `IND`, `PK`, `ME`, `SG`, etc.) |
 | `prefix` | `xip` | String | Account Name Prefix (e.g., `xip_ABC12`) |
 
 ---
 
 ## 💻 Integration Examples
 
-### cURL
+### cURL (Bangladesh)
 ```bash
 curl -X GET "https://guest-account-generator-ob56.vercel.app/gen?count=1&region=BD&prefix=xip"
+```
+
+### cURL (India)
+```bash
+curl -X GET "https://guest-account-generator-ob56.vercel.app/gen?count=1&region=IND&prefix=xip"
+```
+
+### cURL (Pakistan)
+```bash
+curl -X GET "https://guest-account-generator-ob56.vercel.app/gen?count=1&region=PK&prefix=xip"
 ```
 
 ### Python
@@ -90,23 +120,11 @@ curl -X GET "https://guest-account-generator-ob56.vercel.app/gen?count=1&region=
 import requests
 
 url = "https://guest-account-generator-ob56.vercel.app/gen"
-params = {"count": 2, "region": "BD", "prefix": "xip"}
+params = {"count": 1, "region": "PK", "prefix": "xip"}
 response = requests.get(url, params=params).json()
 
 for acc in response["accounts"]:
-    print(f"UID: {acc['uid']} | Name: {acc['name']} | JWT: {acc['jwt_token'][:30]}...")
-```
-
-### JavaScript / Node.js
-```javascript
-const axios = require('axios');
-
-async function generateAccounts() {
-  const res = await axios.get('https://guest-account-generator-ob56.vercel.app/gen?count=1&region=BD&prefix=xip');
-  console.log(res.data);
-}
-
-generateAccounts();
+    print(f"UID: {acc['uid']} | Name: {acc['name']} | Region: {acc['region']} | JWT: {acc['jwt_token'][:30]}...")
 ```
 
 ---
@@ -118,18 +136,18 @@ generateAccounts();
   "status": "success",
   "developer": "riad vai",
   "count": 1,
-  "region": "BD",
+  "region": "PK",
   "prefix": "xip",
   "accounts": [
     {
-      "uid": "8583027808",
-      "name": "xip_ZXJGP",
-      "password": "7D9E39ADD6D5220B59BF2386188EA5519FFE54AA9C100DE7E0D9AF5D5322E9E4",
-      "account_id": "19467075848",
-      "access_token": "2b749dcc5fca35208368c2b786051ff47526c53e8dd798a375d13c92cac56454",
+      "uid": "8583043473",
+      "name": "xip_I7WVU",
+      "password": "E052E33B42D1B42035F4D0E3E65302F95E454573322AD932A39F07BCAC3D7DA7",
+      "account_id": "19467121451",
+      "access_token": "8eaec8a75ae4545f8d4bad227d15413cdd5a008b86e919ab82fca6f868621441",
       "jwt_token": "eyJhbGciOiJIUzI1NiIsInN2ciI6IjEiLCJ0eXAiOiJKV1QifQ...",
-      "region": "BD",
-      "date_created": "2026-12-18 04:31:28"
+      "region": "PK",
+      "date_created": "2026-12-18 04:35:12"
     }
   ]
 }
