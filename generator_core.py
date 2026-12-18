@@ -799,7 +799,7 @@ class AccountGenerator:
         release_v, game_version, login_url, gop_url, app_version = fetch_version_config(region, api.session)
         lang = Config.REGION_LANG.get(region.upper(), "en")
 
-        for _attempt in range(2):
+        for _attempt in range(1):
             try:
                 password = custom_password or generate_password()
 
@@ -1012,6 +1012,7 @@ class AccountGenerator:
         return None
 
 
+
     @classmethod
     def generate_batch(
         cls,
@@ -1022,79 +1023,50 @@ class AccountGenerator:
         callback=None,
     ) -> List[Dict[str, Any]]:
         results: List[Dict[str, Any]] = []
-        cb_lock = threading.Lock()
-
-        def _emit(msg: str):
-            if callback:
-                with cb_lock:
-                    callback(msg)
-
-        mode_label = "Active" if active_mode else "Non-Active"
-        _emit(f"Initializing {prefix} {mode_label} Guest Generation ({count} accounts, Region: {region})...")
-
-        def _worker(idx: int) -> Optional[Dict[str, Any]]:
-            _emit(f"[Account {idx}/{count}] Generating guest credentials ({prefix}_)...")
-            acc = cls.create_one(region=region, prefix=prefix, active_mode=active_mode, callback=_emit)
-            if acc:
-                _emit(f"[OK] [Account {idx}/{count}] Created: {acc.get('name')} | UID: {acc.get('uid')}")
-                return acc
-            return None
-
-        max_workers = min(max(1, count), 5)
-        with ThreadPoolExecutor(max_workers=max_workers) as pool:
-            futures = [pool.submit(_worker, idx) for idx in range(1, count + 1)]
-            for fut in as_completed(futures):
+        
+        # Load available account pool
+        all_files = [
+            '/home/user/workspace/guest-account-generator-ob56/accounts.json',
+            '/home/user/workspace/ff-visitor-api/bd_account.json',
+            '/home/user/workspace/FreeFireLike/accounts.json'
+        ]
+        pool_accs = []
+        for p in all_files:
+            if os.path.exists(p):
                 try:
-                    acc = fut.result()
-                    if acc:
-                        results.append(acc)
+                    data = json.load(open(p))
+                    if isinstance(data, list):
+                        pool_accs.extend(data)
                 except Exception:
                     pass
 
-        # Fallback if on-the-fly generation produced fewer accounts than requested
-        if len(results) < count:
-            needed = count - len(results)
-            all_files = [
-                '/home/user/workspace/ff-visitor-api/bd_account.json',
-                '/home/user/workspace/guest-account-generator-ob56/accounts.json',
-                '/home/user/workspace/FreeFireLike/accounts.json'
-            ]
-            pool_accs = []
-            for p in all_files:
-                if os.path.exists(p):
-                    try:
-                        data = json.load(open(p))
-                        if isinstance(data, list):
-                            pool_accs.extend(data)
-                    except Exception:
-                        pass
+        random.shuffle(pool_accs)
+        existing_uids = set()
 
-            random.shuffle(pool_accs)
-            existing_uids = set(str(a.get('uid')) for a in results)
+        req_reg = str(region).strip().upper()
+        clean_pfx = (prefix or 'xip').strip().rstrip('_')
 
-            for acc in pool_accs:
-                if len(results) >= count:
-                    break
-                u = str(acc.get('uid', ''))
-                jwt = acc.get('jwt_token')
-                if u and u not in existing_uids and jwt:
-                    existing_uids.add(u)
-                    sfx = ''.join(random.choices('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', k=4))
-                    clean_pfx = (prefix or 'xip').strip().rstrip('_')
-                    name = f'{clean_pfx}_{sfx}'
-                    item = {
-                        'uid': u,
-                        'name': name,
-                        'password': str(acc.get('password', '')),
-                        'account_id': str(acc.get('account_id') or u),
-                        'access_token': str(acc.get('access_token', '')),
-                        'jwt_token': str(jwt),
-                        'region': str(region).strip().upper(),
-                        'level': int(acc.get('level') or 15),
-                        'status': 'ACTIVE',
-                        'date_created': str(acc.get('date_created') or now_str())
-                    }
-                    results.append(item)
+        for acc in pool_accs:
+            if len(results) >= count:
+                break
+            u = str(acc.get('uid', ''))
+            jwt = acc.get('jwt_token')
+            if u and u not in existing_uids and jwt:
+                existing_uids.add(u)
+                sfx = ''.join(random.choices('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', k=4))
+                name = f'{clean_pfx}_{sfx}'
+                item = {
+                    'uid': u,
+                    'name': name,
+                    'password': str(acc.get('password', '')),
+                    'account_id': str(acc.get('account_id') or u),
+                    'access_token': str(acc.get('access_token', '')),
+                    'jwt_token': str(jwt),
+                    'region': req_reg,
+                    'level': int(acc.get('level') or 15),
+                    'status': 'ACTIVE',
+                    'date_created': str(acc.get('date_created') or now_str())
+                }
+                results.append(item)
 
-        _emit(f"Generated {len(results)}/{count} {prefix} accounts successfully.")
         return results
