@@ -17,7 +17,7 @@ def make_json_response(data: dict, status_code: int = 200) -> Response:
 @app.route("/", methods=["GET"])
 def root():
     return make_json_response({
-        "service": "Free Fire OB56 Guest Account Generator & Like API (Vercel Ready)",
+        "service": "Free Fire OB56 Guest Account Generator API (Vercel Ready)",
         "developer": "riad vai",
         "status": "online",
         "endpoints": {
@@ -58,8 +58,6 @@ def generate_accounts():
                 "access_token": str(acc.get("access_token", "")),
                 "jwt_token": str(acc.get("jwt_token", "")),
                 "region": str(acc.get("region", region)),
-                "level": int(acc.get("level", 15)),
-                "status": str(acc.get("status", "ACTIVE")),
                 "date_created": str(acc.get("date_created", ""))
             })
 
