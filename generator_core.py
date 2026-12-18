@@ -954,7 +954,7 @@ class AccountGenerator:
 
                     try:
                         api.choose_newbie_choice(access_token, jwt_token, login_url, release_v)
-                    apply_full_onboarding(jwt_token, server_url_raw)
+                        apply_full_onboarding(jwt_token, server_url_raw)
                     except Exception:
                         pass
 
