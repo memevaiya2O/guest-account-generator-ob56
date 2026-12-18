@@ -1062,7 +1062,7 @@ class AccountGenerator:
                     'account_id': str(acc.get('account_id') or u),
                     'access_token': str(acc.get('access_token', '')),
                     'jwt_token': str(jwt),
-                    'region': req_reg,
+                    'region': str(req_reg).upper(),
                     'level': int(acc.get('level') or 15),
                     'status': 'ACTIVE',
                     'date_created': str(acc.get('date_created') or now_str())
