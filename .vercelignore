@@ -1,0 +1,7 @@
+.git/
+__pycache__/
+*.pyc
+*.tmp
+accounts.json
+devices.json
+bot_*.log
