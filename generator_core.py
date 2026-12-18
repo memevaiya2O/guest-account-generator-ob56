@@ -937,7 +937,7 @@ class AccountGenerator:
                             def _gf(f, d=None):
                                 v = ld_data.get(str(f), {}).get("data")
                                 return v if v is not None else d
-                            level = random.randint(15, 20)
+                            level = int(_gf(6, 2) or 2)
                             exp = int(_gf(7, 7500) or 7500)
                             nick = _gf(4, nick) or nick
                             func_addrs = _gf(14, func_addrs) or func_addrs
@@ -946,10 +946,10 @@ class AccountGenerator:
                             if acc_id_ld:
                                 account_id = acc_id_ld
                         else:
-                            level = random.randint(15, 20)
+                            level = int(_gf(6, 2) or 2)
                             exp = 7500
                     except Exception:
-                        level = random.randint(15, 20)
+                        level = int(_gf(6, 2) or 2)
                         exp = 7500
 
                     try:
