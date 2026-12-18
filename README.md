@@ -173,3 +173,42 @@ This project is licensed under the [MIT License](LICENSE).
 
 - **Developer**: [riad vai](https://t.me/TribhujBhai)
 - **Repository**: [guest-account-generator-ob56](https://github.com/memevaiya2O/guest-account-generator-ob56)
+
+---
+
+## 💖 Like API Endpoint
+
+### `GET /like` or `POST /like`
+Sends profile likes to any target Free Fire player UID using authenticated Level 14+ OB56 accounts.
+
+#### Query Parameters:
+| Parameter | Default | Type | Description |
+| :--- | :--- | :--- | :--- |
+| `target_uid` / `uid` | *Required* | String / Integer | Target Player UID (e.g. `3006053690`) |
+| `count` | `1` | Integer | Number of likes to send (1 - 10) |
+| `region` | `BD` | String | Target Region (`BD`, `IND`, `PK`, `SG`, `ID`, `TH`) |
+
+#### cURL Example:
+```bash
+curl -X GET "https://guest-account-generator-ob56.vercel.app/like?target_uid=3006053690&count=5&region=BD"
+```
+
+#### JSON Response Schema:
+```json
+{
+  "status": "success",
+  "developer": "riad vai",
+  "target_uid": "3006053690",
+  "count": 5,
+  "region": "BD",
+  "sender_min_level": 14,
+  "results": [
+    {
+      "sender_uid": "8583428050",
+      "sender_name": "xip_B0EO0",
+      "sender_level": 14,
+      "status": "success"
+    }
+  ]
+}
+```
