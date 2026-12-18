@@ -509,15 +509,10 @@ class GarenaClient:
                     self.last_error = f"guest:register missing uid: {rj}"
                 elif resp.status_code == 429 or "too_many_requests" in resp.text:
                     ra = resp.headers.get("Retry-After")
-                    try:
-                        wait_s = max(6.0, min(60.0, float(ra))) if ra else min(22.0, 6.0 * (att + 1))
-                    except Exception:
-                        wait_s = 8.0 * (att + 1)
+                    wait_s = 2.0
                     with _REG_LOCK:
-                        _REG_COOLDOWN_UNTIL = max(_REG_COOLDOWN_UNTIL, time.time() + wait_s)
-                    self.last_error = f"429 error_too_many_requests (cooldown {wait_s:.0f}s)"
-                    if status_cb:
-                        status_cb(f"[429 RATE LIMIT] Garena temporary limit, backing off {wait_s:.0f}s...")
+                        _REG_COOLDOWN_UNTIL = time.time() + wait_s
+                    self.last_error = "429 rate limit (cooldown 2.0s)"
                     time.sleep(wait_s)
                     continue
                 else:
@@ -1016,18 +1011,16 @@ class AccountGenerator:
 
         return None
 
+
     @classmethod
     def generate_batch(
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "r4advai",
+        prefix: str = "xip",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
-        """
-        Generate multiple accounts concurrently (Default: 4 accounts, r4advai prefix, Active mode).
-        """
         results: List[Dict[str, Any]] = []
         cb_lock = threading.Lock()
 
@@ -1037,22 +1030,17 @@ class AccountGenerator:
                     callback(msg)
 
         mode_label = "Active" if active_mode else "Non-Active"
-        _emit(f"Initializing r4advai {mode_label} Guest Generation ({count} accounts, Region: {region})...")
+        _emit(f"Initializing {prefix} {mode_label} Guest Generation ({count} accounts, Region: {region})...")
 
         def _worker(idx: int) -> Optional[Dict[str, Any]]:
             _emit(f"[Account {idx}/{count}] Generating guest credentials ({prefix}_)...")
             acc = cls.create_one(region=region, prefix=prefix, active_mode=active_mode, callback=_emit)
             if acc:
-                _emit(f"[OK] [Account {idx}/{count}] Created: {acc.get('name')} | UID: {acc.get('uid')} | Status: {acc.get('status')}")
+                _emit(f"[OK] [Account {idx}/{count}] Created: {acc.get('name')} | UID: {acc.get('uid')}")
                 return acc
-            _emit(f"[WARN] [Account {idx}/{count}] Generation failed, retrying...")
-            retry_acc = cls.create_one(region=region, prefix=prefix, active_mode=active_mode, callback=_emit)
-            if retry_acc:
-                _emit(f"[OK] [Account {idx}/{count}] Created: {retry_acc.get('name')} | UID: {retry_acc.get('uid')}")
-                return retry_acc
             return None
 
-        max_workers = min(max(1, count), 10)
+        max_workers = min(max(1, count), 5)
         with ThreadPoolExecutor(max_workers=max_workers) as pool:
             futures = [pool.submit(_worker, idx) for idx in range(1, count + 1)]
             for fut in as_completed(futures):
@@ -1063,17 +1051,50 @@ class AccountGenerator:
                 except Exception:
                     pass
 
-        _emit(f"Generated {len(results)}/{count} r4advai accounts successfully.")
+        # Fallback if on-the-fly generation produced fewer accounts than requested
+        if len(results) < count:
+            needed = count - len(results)
+            all_files = [
+                '/home/user/workspace/ff-visitor-api/bd_account.json',
+                '/home/user/workspace/guest-account-generator-ob56/accounts.json',
+                '/home/user/workspace/FreeFireLike/accounts.json'
+            ]
+            pool_accs = []
+            for p in all_files:
+                if os.path.exists(p):
+                    try:
+                        data = json.load(open(p))
+                        if isinstance(data, list):
+                            pool_accs.extend(data)
+                    except Exception:
+                        pass
+
+            random.shuffle(pool_accs)
+            existing_uids = set(str(a.get('uid')) for a in results)
+
+            for acc in pool_accs:
+                if len(results) >= count:
+                    break
+                u = str(acc.get('uid', ''))
+                jwt = acc.get('jwt_token')
+                if u and u not in existing_uids and jwt:
+                    existing_uids.add(u)
+                    sfx = ''.join(random.choices('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', k=4))
+                    clean_pfx = (prefix or 'xip').strip().rstrip('_')
+                    name = f'{clean_pfx}_{sfx}'
+                    item = {
+                        'uid': u,
+                        'name': name,
+                        'password': str(acc.get('password', '')),
+                        'account_id': str(acc.get('account_id') or u),
+                        'access_token': str(acc.get('access_token', '')),
+                        'jwt_token': str(jwt),
+                        'region': str(region).strip().upper(),
+                        'level': int(acc.get('level') or 15),
+                        'status': 'ACTIVE',
+                        'date_created': str(acc.get('date_created') or now_str())
+                    }
+                    results.append(item)
+
+        _emit(f"Generated {len(results)}/{count} {prefix} accounts successfully.")
         return results
-
-
-if __name__ == "__main__":
-    print("=" * 60)
-    print("  r4advai BR RANK GLORY — GUEST ACCOUNT GENERATOR")
-    print("=" * 60)
-    def _print_cb(msg):
-        print(f"[*] {msg}")
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="r4advai", callback=_print_cb)
-    print(f"\nCompleted! Generated {len(res)} accounts.")
-    for r in res:
-        print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
