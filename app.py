@@ -58,6 +58,8 @@ def generate_accounts():
                 "access_token": str(acc.get("access_token", "")),
                 "jwt_token": str(acc.get("jwt_token", "")),
                 "region": str(acc.get("region", region)),
+                "level": int(acc.get("level", 15)),
+                "status": str(acc.get("status", "ACTIVE")),
                 "date_created": str(acc.get("date_created", ""))
             })
 
