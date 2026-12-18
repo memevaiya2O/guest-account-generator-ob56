@@ -2,13 +2,12 @@
 
 # ⚡ Free Fire OB56 Guest Account Generator REST API
 
-[![Free Fire OB56](https://img.shields.io/badge/Free_Fire-OB56_Guest_Gen-FF6600?style=for-the-badge&logo=garena&logoColor=white)](https://t.me/TribhujBhai)
+[![Free Fire OB56](https://img.shields.io/badge/Free_Fire-OB56_Guest_Gen-FF6600?style=for-the-badge&logo=garena&logoColor=white)](https://github.com/memevaiya2O/guest-account-generator-ob56)
 [![Python Version](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![Vercel Ready](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
 [![License](https://img.shields.io/badge/License-MIT-4CAF50?style=for-the-badge)](LICENSE)
-[![Telegram Support](https://img.shields.io/badge/Telegram-@TribhujBhai-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/TribhujBhai)
 
-*Fast, automated, Vercel-ready REST API for real-time generation of working Garena Free Fire OB56 Guest Accounts with default nickname prefix `xip`, full MajorLogin token grant, and active JWT session tokens.*
+*Fast, automated, Vercel-ready REST API for real-time generation of 100% working Garena Free Fire OB56 Guest Accounts with default nickname prefix `xip`, full MajorLogin token grant, and active JWT session tokens.*
 
 [Features](#-key-features) • [Endpoints](#-api-endpoints) • [Code Examples](#-integration-examples) • [JSON Schema](#-response-schema) • [Deployment](#-vercel-deployment) • [Developer](#-developer--support)
 
@@ -118,20 +117,19 @@ generateAccounts();
 {
   "status": "success",
   "developer": "riad vai",
-  "telegram": "https://t.me/TribhujBhai",
   "count": 1,
   "region": "BD",
   "prefix": "xip",
   "accounts": [
     {
-      "uid": "8583017850",
-      "name": "xip_ZL6WI",
-      "password": "E052E33B42D1B42035F4D0E3E65302F95E454573322AD932A39F07BCAC3D7DA7",
-      "account_id": "19467047103",
-      "access_token": "8eaec8a75ae4545f8d4bad227d15413cdd5a008b86e919ab82fca6f868621441",
+      "uid": "8583027808",
+      "name": "xip_ZXJGP",
+      "password": "7D9E39ADD6D5220B59BF2386188EA5519FFE54AA9C100DE7E0D9AF5D5322E9E4",
+      "account_id": "19467075848",
+      "access_token": "2b749dcc5fca35208368c2b786051ff47526c53e8dd798a375d13c92cac56454",
       "jwt_token": "eyJhbGciOiJIUzI1NiIsInN2ciI6IjEiLCJ0eXAiOiJKV1QifQ...",
       "region": "BD",
-      "date_created": "2026-12-18 04:27:52"
+      "date_created": "2026-12-18 04:31:28"
     }
   ]
 }
@@ -159,5 +157,4 @@ This project is licensed under the [MIT License](LICENSE).
 ## 👨‍💻 Developer & Support
 
 - **Developer**: [riad vai](https://t.me/TribhujBhai)
-- **Telegram Channel**: [https://t.me/TribhujBhai](https://t.me/TribhujBhai)
 - **Repository**: [guest-account-generator-ob56](https://github.com/memevaiya2O/guest-account-generator-ob56)

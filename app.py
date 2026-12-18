@@ -18,7 +18,6 @@ def root():
     return make_json_response({
         "service": "Free Fire OB56 Guest Account Generator API (Vercel Ready)",
         "developer": "riad vai",
-        "telegram": "https://t.me/TribhujBhai",
         "status": "online",
         "endpoint": "/gen?count=1&region=BD"
     })
@@ -61,7 +60,6 @@ def generate_accounts():
         return make_json_response({
             "status": "success",
             "developer": "riad vai",
-            "telegram": "https://t.me/TribhujBhai",
             "count": len(formatted_accounts),
             "region": region,
             "prefix": prefix,
@@ -72,7 +70,6 @@ def generate_accounts():
         return make_json_response({
             "status": "error",
             "developer": "riad vai",
-            "telegram": "https://t.me/TribhujBhai",
             "message": str(err)
         }, 500)
 
